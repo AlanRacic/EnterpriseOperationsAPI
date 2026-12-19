@@ -16,6 +16,8 @@ public static class PublicDemo
             {
                 document.Info.Title = "EnterpriseOperationsAPI | Read-only demo";
                 document.Info.Description = "Fictional tasks held in memory. No account or database connection required.";
+                // Use the browser origin even when the Azure ingress terminates TLS.
+                document.Servers = [new Microsoft.OpenApi.OpenApiServer { Url = "/" }];
                 return Task.CompletedTask;
             });
         });

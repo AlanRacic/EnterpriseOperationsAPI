@@ -57,6 +57,8 @@ public class PublicDemoTests
         using var client = app.GetTestClient();
         var ct = TestContext.Current.CancellationToken;
         var schema = await client.GetFromJsonAsync<JsonElement>("/docs/demo.json", ct);
+        var server = Assert.Single(schema.GetProperty("servers").EnumerateArray());
+        Assert.Equal("/", server.GetProperty("url").GetString());
         var path = Assert.Single(schema.GetProperty("paths").EnumerateObject());
         Assert.Equal("/api/demo/tasks", path.Name);
         Assert.True(path.Value.TryGetProperty("get", out _));
