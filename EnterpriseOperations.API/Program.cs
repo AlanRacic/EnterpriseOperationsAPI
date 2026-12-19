@@ -7,13 +7,15 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services
     .AddApplication()
     .AddInfrastructure(builder.Configuration)
-    .AddApiServices();
+    .AddApiServices()
+    .AddPublicDemo();
 
 var app = builder.Build();
 
 await app.InitializeDatabaseAsync();
 
 app.ConfigureApiPipeline();
+app.MapPublicDemo();
 
 app.Run();
 public partial class Program;
