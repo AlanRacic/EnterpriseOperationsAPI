@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnterpriseOperationsAPI · Task explorer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#172541;font:15px/1.5 system-ui,sans-serif}
+main,nav{max-width:1120px;margin:auto;padding:0 24px}
+header{background:#10213e;color:white}
+nav,.row,.brand,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{min-height:74px;padding-block:16px}
+.brand{font-weight:680;letter-spacing:-.4px;gap:10px;font-size:17px}
+nav a{color:#d8e6ff;margin-left:16px}
+a{color:#194eb3;text-decoration:none;font-weight:600;font-size:14px}
+a:hover{text-decoration:underline}
+h1,h2,p{margin:0}
+h1{font-size:clamp(32px,5vw,47px);letter-spacing:-1.7px;line-height:1.2;margin:8px 0}
+h2{font-size:20px;letter-spacing:-.5px}
+p,small,footer,label{color:#53647c}
+.intro{margin:38px 0 25px}
+.eyebrow{font:bold 12px monospace;color:#2557b8;letter-spacing:1.4px}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:start}
+section,aside{background:white;border:1px solid #dce3ed;border-radius:16px;box-shadow:0 4px 12px #152b4e05;padding:24px;min-width:0}
+form{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+label{font-size:12px;font-weight:600;flex:auto}
+input,select,button{background:white;font:inherit;color:#223653;border:1px solid #cad4e1;padding:9px 10px;border-radius:8px;cursor:pointer}
+input,select{display:block;width:100%;margin-top:5px;font:14px system-ui;height:40px}
+input{cursor:text}
+button{font-size:13px;font-weight:600}
+button:disabled{opacity:.42;cursor:default}
+button:hover:enabled{background:#eff5ff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:15px 4px;border-bottom:1px solid #e8ecf1}
+th{color:#586982;background:#f6f8fc;font-size:12px;padding-block:9px}
+td:first-child,td:last-child{white-space:nowrap;font-size:12px}
+td:first-child{color:#586982}
+td:nth-child(2){font-weight:550;padding-right:10px}
+.badge{font-size:12px;display:inline-block;padding:4px 9px;border-radius:20px;color:#2453b7;background:#eaf1ff;font-weight:600}
+.done{color:#10664f;background:#def6eb}
+.foot{margin-top:18px;font-size:13px;color:#51627a}
+aside p{font-size:14px;margin:12px 0 16px}
+.step{padding:14px 0;border-top:1px solid #e5eaf2}
+.step small{display:block;margin-top:5px;font-size:13px}
+code{font:600 13px monospace;color:#1955b3}
+.step:last-of-type code{color:#ad4510}
+.endpoint{margin-top:20px;background:#10213e;color:#b9dafc;display:flex;align-items:baseline;gap:10px;padding:14px;border-radius:10px;font:13px/1.6 monospace;overflow-wrap:anywhere}
+.endpoint b{color:#67e1bd}
+footer{padding:24px 0;font-size:13px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}}
+@media(max-width:540px){main,nav{padding-inline:14px}nav a{margin:0 14px 0 0}section,aside{padding:16px}td:first-child,th:first-child{display:none}label:first-child{flex-basis:100%}.intro{margin:25px 0}input,select{font-size:16px}}
+</style>
+</head>
+<body>
+<header><nav>
+<div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#3266df"/><path stroke="white" stroke-width="2.6" d="M8 9H24M8 16H20M8 23H16"/><circle cx="23" cy="23" r="3" fill="#67e1bd"/></svg>EnterpriseOperationsAPI</div>
+<div><a href="/swagger/index.html">Swagger UI ↗</a><a href="https://github.com/AlanRacic/EnterpriseOperationsAPI">GitHub ↗</a></div>
+</nav></header>
+<main>
+<div class="intro">
+<div class="eyebrow">.NET 10 / READ-ONLY DEMO</div>
+<h1>Task explorer</h1>
+<p>Explore a conference team's sample tasks. Each query runs against fictional data in memory.</p>
+</div>
+<div class="grid">
+<section>
+<div class="row"><h2>Conference operations</h2><a id="raw" href="/api/demo/tasks">View JSON ↗</a></div>
+<form id="filters">
+<label>Search tasks<input id="search" type="search" maxlength="80" placeholder="Try “venue”"></label>
+<label>Status<select id="status"><option value="">All tasks</option><option value="false">Open</option><option value="true">Completed</option></select></label>
+<label>Sort by<select id="sort"><option value="createdAt,desc">Newest first</option><option value="createdAt,asc">Oldest first</option><option value="title,asc">Title A–Z</option><option value="title,desc">Title Z–A</option></select></label>
+</form>
+<table aria-label="Sample tasks"><thead><tr><th>Created</th><th>Task</th><th>Status</th></tr></thead><tbody id="tasks"></tbody></table>
+<div class="row foot"><span role="status" id="result">Loading tasks…</span><div><button id="prev" disabled>Previous</button> <button id="next" disabled>Next</button></div></div>
+<a class="endpoint" id="url" href="/api/demo/tasks"><b>GET</b><span id="path">/api/demo/tasks</span></a>
+<noscript><p>Enable JavaScript for filtering or select View JSON.</p></noscript>
+</section>
+<aside>
+<div class="eyebrow">SQL SERVER / ROWVERSION</div>
+<h2 style="margin-top:10px">Two edits, one task</h2>
+<p>In the authenticated API, two editors open the same task at version A. What happens when they both save?</p>
+<div class="step"><code>204 No Content</code><small>The first editor saves version A. SQL Server assigns a new version, B.</small></div>
+<div class="step"><code>409 Conflict</code><small>The second editor submits version A. The API preserves the first edit and asks the client to resolve the conflict.</small></div>
+<p>This example illustrates a SQL Server integration test. The demo performs no writes.</p>
+<a href="https://github.com/AlanRacic/EnterpriseOperationsAPI/blob/master/tests/EnterpriseOperations.IntegrationTests/OperationTasks/OperationTaskConcurrencyTests.cs">Read the test ↗</a>
+</aside>
+</div>
+<footer><span>ASP.NET Core · Clean Architecture · Azure Container Apps</span><a href="/docs/demo.json">OpenAPI document ↗</a></footer>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+let page = 1, timer, request;
+async function load() {
+  request?.abort();
+  const current = request = new AbortController();
+  const [sortBy, sortDirection] = byId('sort').value.split(',');
+  const q = new URLSearchParams({pageNumber:page, pageSize:4, sortBy, sortDirection});
+  if (byId('status').value) q.set('isCompleted', byId('status').value);
+  if (byId('search').value.trim()) q.set('searchTerm', byId('search').value.trim());
+  const path = '/api/demo/tasks?' + q;
+  byId('raw').href = byId('url').href = byId('path').textContent = path;
+  byId('prev').disabled = byId('next').disabled = true;
+  byId('result').textContent = 'Loading tasks…';
+  const rows = byId('tasks');
+  try {
+    const response = await fetch(path, {signal:current.signal});
+    if (!response.ok) throw new Error(String(response.status));
+    const data = await response.json();
+    if (request !== current) return;
+    rows.replaceChildren();
+    for (const item of data.items) {
+      const row = rows.insertRow();
+      row.insertCell().textContent = item.createdAt;
+      row.insertCell().textContent = item.title;
+      const badge = document.createElement('span');
+      badge.className = item.isCompleted ? 'badge done' : 'badge';
+      badge.textContent = item.isCompleted ? 'Completed' : 'Open';
+      row.insertCell().append(badge);
+    }
+    byId('result').textContent = data.totalCount ? 'Page ' + data.pageNumber + ' of ' + data.totalPages + ' · ' + data.totalCount + ' matching' : 'No tasks found. Try another filter.';
+    byId('prev').disabled = page <= 1;
+    byId('next').disabled = page >= data.totalPages;
+  } catch (error) {
+    if (current.signal.aborted) return;
+    rows.replaceChildren();
+    byId('result').textContent = error.message === '429' ? 'Demo limit reached. Try again in a minute.' : 'Unable to load tasks. Refresh to retry.';
+  }
+}
+function reset(delay) {
+  clearTimeout(timer);
+  request?.abort();
+  page = 1;
+  byId('prev').disabled = byId('next').disabled = true;
+  timer = setTimeout(load, delay);
+}
+byId('filters').onsubmit = event => { event.preventDefault(); reset(0); };
+byId('search').oninput = () => reset(350);
+byId('sort').onchange = byId('status').onchange = () => reset(0);
+byId('prev').onclick = () => { page--; load(); };
+byId('next').onclick = () => { page++; load(); };
+load();
+</script>
+</body>
+</html>
